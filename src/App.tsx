@@ -4,6 +4,7 @@
  */
 
 import { useState, useRef, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Cake, 
@@ -52,7 +53,51 @@ export default function App() {
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
-  const toggleTheme = () => setIsDark(prev => !prev);
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const next = !isDark;
+    const root = document.documentElement;
+    const apply = () => {
+      flushSync(() => setIsDark(next));
+      root.classList.toggle('dark', next);
+    };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || prefersReducedMotion) {
+      apply();
+      return;
+    }
+
+    // Reveal from the centre of the toggle button (works for mouse and keyboard)
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    // Pause CSS colour transitions so the new snapshot is already in its final state
+    root.classList.add('theme-switching');
+    const transition = document.startViewTransition(apply);
+
+    transition.ready.then(() => {
+      root.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 500,
+          easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
+
+    transition.finished.finally(() => root.classList.remove('theme-switching'));
+  };
 
   const scrollToTool = () => {
     toolRef.current?.scrollIntoView({ behavior: 'smooth' });
