@@ -2,6 +2,25 @@
 
 Birthdays is a minimalist, high-end web application designed to transform your exported contact files (VCF) into organized calendar events (ICS). Built with a focus on privacy and "Apple-esque" design elegance, it allows you to sync birthdays across all your devices with smart features like automated age calculation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/hero-dark.png">
+  <img alt="Birthdays landing page" src="docs/screenshots/hero-light.png">
+</picture>
+
+## 📸 Screenshots
+
+| 1. Upload | 2. Overview | 3. Done |
+| :---: | :---: | :---: |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/upload-dark.png"><img alt="Upload a VCF file" src="docs/screenshots/upload-light.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png"><img alt="Preview found birthdays and choose a format" src="docs/screenshots/overview-light.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/done-dark.png"><img alt="Download the generated .ics file" src="docs/screenshots/done-light.png"></picture> |
+
+<p align="center">
+  <img alt="Mobile, light theme" src="docs/screenshots/mobile-light.png" width="240">
+  &nbsp;&nbsp;
+  <img alt="Mobile, dark theme" src="docs/screenshots/mobile-dark.png" width="240">
+</p>
+
+<sub>Screenshots use sample contacts. Images follow your GitHub light/dark theme.</sub>
+
 ## 🌟 Features
 
 - **Privacy-First Architecture**: Your contact data never leaves your browser. All parsing and conversion happen locally on your device.
